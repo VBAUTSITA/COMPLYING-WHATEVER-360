@@ -1,0 +1,53 @@
+$mapa-border: #d0d8f5;
+
+.mapa-map {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid $mapa-border;
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+  }
+
+  &__layers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+  }
+
+  &__capas-link {
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  &__loading {
+    padding: 0.5rem 1rem;
+    font-style: italic;
+    color: #555;
+  }
+
+  &__canvas {
+    flex: 1 1 auto;
+    min-height: 480px;
+    width: 100%;
+  }
+}

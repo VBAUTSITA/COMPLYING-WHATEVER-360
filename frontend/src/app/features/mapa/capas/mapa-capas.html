@@ -1,0 +1,50 @@
+<section class="mapa-capas">
+  <div class="mapa-capas__header">
+    <h2>Capas de sitios y sectores</h2>
+    <a routerLink="/mapa">Ver mapa</a>
+  </div>
+
+  <div class="mapa-capas__upload">
+    <h3>Subir capa</h3>
+
+    <input type="file" id="archivo" (change)="onFileSelected($event)" />
+    <span class="mapa-capas__hint">Max. 50mb</span>
+
+    <input
+      type="text"
+      maxlength="1000"
+      placeholder="Descripción del archivo"
+      [value]="descripcionCapa()"
+      (input)="onDescripcionInput($event)"
+    />
+
+    <button type="button" [disabled]="uploading()" (click)="onSubmitUpload()">
+      {{ uploading() ? 'Subiendo…' : 'Subir' }}
+    </button>
+  </div>
+
+  <table class="mapa-capas__table">
+    <thead>
+      <tr>
+        <th>Nombre archivo</th>
+        <th>Descripción</th>
+        <th>Usuario</th>
+        <th>Fecha carga</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (archivo of archivos(); track archivo.id) {
+        <tr>
+          <td>{{ archivo.nombreArchivoCapa }}</td>
+          <td>{{ archivo.descripcionCapa }}</td>
+          <td>{{ archivo.usuarioArchivo }}</td>
+          <td>{{ archivo.fechaCarga }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">No hay archivos subidos.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
