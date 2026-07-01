@@ -1,0 +1,33 @@
+<section class="interferencia-legal">
+  <div class="interferencia-legal__header">
+    <h2>Lista de casos de interferencia — legal</h2>
+    <nav class="interferencia-legal__nav">
+      <a routerLink="/interferencia">Regresar</a>
+    </nav>
+  </div>
+
+  <div class="interferencia-legal__table-wrapper">
+    <table class="interferencia-legal__table">
+      <thead>
+        <tr>
+          @for (col of columns; track col.key) {
+            <th>{{ col.label }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.nroCaso) {
+          <tr>
+            @for (col of columns; track col.key) {
+              <td>{{ row | fieldValue: col.key }}</td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="columns.length">No hay casos de interferencia legales registrados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

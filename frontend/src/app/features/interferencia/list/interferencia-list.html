@@ -1,0 +1,42 @@
+<section class="interferencia-list">
+  <div class="interferencia-list__header">
+    <h2>Lista de casos de interferencia</h2>
+    <nav class="interferencia-list__nav">
+      <a routerLink="/interferencia/historico">Histórico</a>
+      <a routerLink="/interferencia/legal">Legal</a>
+    </nav>
+  </div>
+
+  <div class="interferencia-list__table-wrapper">
+    <table class="interferencia-list__table">
+      <thead>
+        <tr>
+          @for (col of columns; track col.key) {
+            <th>{{ col.label }}</th>
+          }
+          <th>Histórico</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.interId) {
+          <tr>
+            @for (col of columns; track col.key) {
+              <td>{{ row | fieldValue: col.key }}</td>
+            }
+            <td>
+              @if (row.interId !== null) {
+                <a class="interferencia-list__btn" [routerLink]="['/interferencia', 'historico', row.interId]">
+                  Ver histórico
+                </a>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="columns.length + 1">No hay casos de interferencia registrados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

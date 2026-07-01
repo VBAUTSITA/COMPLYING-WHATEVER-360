@@ -1,0 +1,60 @@
+/** Mirrors com.claro.ran360.bff.interferencia.dto.InterferenciaDto. */
+export interface Interferencia {
+  interId: number | null;
+  interIdHist: number | null;
+  nroCaso: string | null;
+  siteCode: string | null;
+  nameSite: string | null;
+  bandaAfectada: string | null;
+  rutaArchivo: string | null;
+  subRegion: string | null;
+  departamento: string | null;
+  clusterName: string | null;
+  distrito: string | null;
+  celdasAfectadas: string | null;
+  responsableCaza: string | null;
+  crqNumber: string | null;
+  dateCrqEnvio: string | null;
+  weekCrqEnvio: string | null;
+  prioridCeldas: string | null;
+  prioridNivelInterfer: string | null;
+  fechaRecepcionReportOym: string | null;
+  weekRecepcionReportOym: string | null;
+  tipoFuente: string | null;
+  areaNotificacion: string | null;
+  dateNotification: string | null;
+  visitOym: string | null;
+  estatusArea: string | null;
+  subestatus: string | null;
+  responsableArea: string | null;
+  cartaDenuncia: string | null;
+  cargoMtc: string | null;
+  fechaSolucionMtc: string | null;
+  fechaDeCese: string | null;
+  detallesInterferencia: string | null;
+  fechaHistorial: string | null;
+  usuarioInterferencia: string | null;
+  fechaInterferencia: string | null;
+  fechaCorrectivoHfc: string | null;
+  fechaRptaMtc: string | null;
+  fechaRegistroSite: string | null;
+  direccionInterferencia: string | null;
+  nivelInterferencia: string | null;
+  coordenadasInterferencia: string | null;
+  fechaRegistroSiteDate: string | null;
+}
+
+/** Mirrors com.claro.ran360.bff.interferencia.dto.InterferenciaLegalDto. */
+export interface InterferenciaLegal {
+  nroCaso: string | null;
+  siteCode: string | null;
+  nameSite: string | null;
+  tipoFuente: string | null;
+  bandaAfectada: string | null;
+  direccionInterferencia: string | null;
+  nivelInterferencia: string | null;
+  coordenadasInterferencia: string | null;
+  rutaArchivo: string | null;
+  departamento: string | null;
+  cartaDenuncia: string | null;
+}

@@ -1,0 +1,33 @@
+<section class="interferencia-historico-by-id">
+  <div class="interferencia-historico-by-id__header">
+    <h2>Historial del caso {{ interId() }}</h2>
+    <nav class="interferencia-historico-by-id__nav">
+      <a routerLink="/interferencia">Regresar</a>
+    </nav>
+  </div>
+
+  <div class="interferencia-historico-by-id__table-wrapper">
+    <table class="interferencia-historico-by-id__table">
+      <thead>
+        <tr>
+          @for (col of columns; track col.key) {
+            <th>{{ col.label }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.interIdHist) {
+          <tr>
+            @for (col of columns; track col.key) {
+              <td>{{ row | fieldValue: col.key }}</td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="columns.length">Este caso no tiene historial registrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

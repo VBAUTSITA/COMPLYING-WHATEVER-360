@@ -1,0 +1,21 @@
+@use '../model/interferencia-table' as t;
+
+.interferencia-legal {
+  @include t.interferencia-page;
+
+  &__header {
+    @include t.interferencia-header;
+  }
+
+  &__nav {
+    @include t.interferencia-nav;
+  }
+
+  &__table-wrapper {
+    @include t.interferencia-table-wrapper;
+  }
+
+  &__table {
+    @include t.interferencia-table;
+  }
+}

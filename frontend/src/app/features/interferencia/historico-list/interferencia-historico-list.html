@@ -1,0 +1,41 @@
+<section class="interferencia-historico-list">
+  <div class="interferencia-historico-list__header">
+    <h2>Histórico de cambios — global</h2>
+    <nav class="interferencia-historico-list__nav">
+      <a routerLink="/interferencia">Volver a la lista</a>
+    </nav>
+  </div>
+
+  <div class="interferencia-historico-list__table-wrapper">
+    <table class="interferencia-historico-list__table">
+      <thead>
+        <tr>
+          @for (col of columns; track col.key) {
+            <th>{{ col.label }}</th>
+          }
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.interIdHist) {
+          <tr>
+            @for (col of columns; track col.key) {
+              <td>{{ row | fieldValue: col.key }}</td>
+            }
+            <td>
+              @if (row.interIdHist !== null) {
+                <a class="interferencia-historico-list__btn" [routerLink]="['/interferencia', 'hist', row.interIdHist]">
+                  Ver más
+                </a>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="columns.length + 1">No hay registros históricos.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
