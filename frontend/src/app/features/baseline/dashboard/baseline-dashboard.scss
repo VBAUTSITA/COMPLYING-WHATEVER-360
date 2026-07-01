@@ -1,0 +1,81 @@
+$baseline-red: #c3393d;
+$baseline-border: #ddd;
+
+.baseline-dashboard {
+  &__title {
+    margin-bottom: 1.5rem;
+  }
+
+  &__status {
+    padding: 1rem;
+
+    &--error {
+      color: $baseline-red;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__card {
+    background: #fff;
+    border: 1px solid $baseline-border;
+    box-shadow: 0 22px 35px -16px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    flex: 1 1 100%;
+
+    &--narrow {
+      flex-basis: 100%;
+
+      @media (min-width: 900px) {
+        flex-basis: calc(33% - 1rem);
+      }
+    }
+
+    &--wide {
+      flex-basis: 100%;
+
+      @media (min-width: 900px) {
+        flex-basis: calc(67% - 1rem);
+      }
+    }
+
+    &--full {
+      flex-basis: 100%;
+    }
+  }
+
+  &__kpis {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  &__kpi {
+    flex: 1;
+    border-radius: 16px;
+    padding: 15px;
+    color: #fff;
+    background-color: rgba($baseline-red, 0.85);
+
+    h3 {
+      font-size: 25px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    p {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0.25rem 0;
+    }
+
+    span {
+      font-size: 13px;
+    }
+  }
+}

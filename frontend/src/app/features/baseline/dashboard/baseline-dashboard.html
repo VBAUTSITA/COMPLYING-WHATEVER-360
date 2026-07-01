@@ -1,0 +1,85 @@
+<section class="baseline-dashboard">
+  <h2 class="baseline-dashboard__title">Dashboard Baseline 4G Red</h2>
+
+  @if (loading()) {
+    <p class="baseline-dashboard__status">Cargando datos del baseline…</p>
+  } @else if (loadError()) {
+    <p class="baseline-dashboard__status baseline-dashboard__status--error">
+      No se pudieron cargar los datos del baseline. Intente nuevamente más tarde.
+    </p>
+  } @else {
+    <div class="baseline-dashboard__row">
+      <div class="baseline-dashboard__card baseline-dashboard__card--narrow">
+        @if (estadoChart(); as pie) {
+          <apx-chart
+            [chart]="{ type: 'pie', width: 350 }"
+            [series]="pie.series"
+            [labels]="pie.labels"
+            [colors]="pieColors"
+            [title]="{ text: pie.title, align: 'center' }"
+            [legend]="{ position: 'bottom' }"
+            [responsive]="[{ breakpoint: 480, options: { chart: { width: 200 }, legend: { position: 'bottom' } } }]"
+          />
+        }
+
+        @if (totals(); as kpis) {
+          <div class="baseline-dashboard__kpis">
+            <div class="baseline-dashboard__kpi">
+              <h3>{{ kpis.cantidadMbts }}</h3>
+              <p>Estaciones Base</p>
+              <span>Total revisados</span>
+            </div>
+            <div class="baseline-dashboard__kpi">
+              <h3>{{ kpis.cantidadParametros }}</h3>
+              <p>Parámetros Baseline</p>
+              <span>Total parámetros en análisis</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="baseline-dashboard__card baseline-dashboard__card--wide">
+        @if (claseChart(); as clase) {
+          <apx-chart
+            [chart]="{ type: 'bar', height: 375 }"
+            [series]="clase.series"
+            [xaxis]="{ categories: clase.categories }"
+            [yaxis]="{ title: { text: 'Homologado %' } }"
+            [colors]="[baselineColor]"
+            [dataLabels]="{ enabled: true, formatter: formatPercent }"
+            [title]="{ text: clase.title, align: 'center' }"
+          />
+        }
+      </div>
+    </div>
+
+    <div class="baseline-dashboard__row">
+      <div class="baseline-dashboard__card baseline-dashboard__card--full">
+        @if (parametroChart(); as parametro) {
+          <apx-chart
+            [chart]="{ type: 'bar', height: 375 }"
+            [series]="parametro.series"
+            [xaxis]="{ categories: parametro.categories }"
+            [yaxis]="{ title: { text: 'Homologado %' } }"
+            [colors]="[baselineColor]"
+            [dataLabels]="{ enabled: true, formatter: formatPercent }"
+            [title]="{ text: parametro.title, align: 'center' }"
+          />
+        }
+      </div>
+    </div>
+
+    <div class="baseline-dashboard__row">
+      <div class="baseline-dashboard__card baseline-dashboard__card--full">
+        @if (regionChart(); as region) {
+          <apx-chart
+            [chart]="{ type: 'bar', height: 375, stacked: true }"
+            [series]="region.series"
+            [xaxis]="{ categories: region.categories }"
+            [title]="{ text: region.title, align: 'center' }"
+          />
+        }
+      </div>
+    </div>
+  }
+</section>
