@@ -1,0 +1,21 @@
+<section class="interferencia-detail">
+  <div class="interferencia-detail__header">
+    <h2>Detalle del historial del caso</h2>
+    <nav class="interferencia-detail__nav">
+      <a routerLink="/interferencia/historico">Regresar</a>
+    </nav>
+  </div>
+
+  @if (interferencia(); as row) {
+    <dl class="interferencia-detail__grid">
+      @for (field of fields; track field.key) {
+        <div class="interferencia-detail__field">
+          <dt>{{ field.label }}</dt>
+          <dd>{{ row | fieldValue: field.key }}</dd>
+        </div>
+      }
+    </dl>
+  } @else {
+    <p>Cargando detalle del caso…</p>
+  }
+</section>
