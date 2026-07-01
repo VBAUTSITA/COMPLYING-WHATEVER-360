@@ -4,6 +4,6 @@ export const BASELINE_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./baseline-placeholder').then((m) => m.BaselinePlaceholder),
+      import('./dashboard/baseline-dashboard').then((m) => m.BaselineDashboard),
   },
 ];
