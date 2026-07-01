@@ -1,0 +1,39 @@
+<div class="app-shell">
+  <header class="app-shell__header">
+    <a class="app-shell__brand" routerLink="/home">
+      <span class="app-shell__title">{{ title }}</span>
+    </a>
+
+    <div class="app-shell__user">
+      <span>Bienvenid@</span>
+      <button type="button" class="app-shell__logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div class="app-shell__body">
+    <nav class="app-shell__sidebar">
+      <ul>
+        @for (link of navLinks; track link.path) {
+          <li>
+            <a [routerLink]="link.path" routerLinkActive="is-active">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <main class="app-shell__content">
+      @if (notifications.message(); as message) {
+        <div class="app-shell__banner" role="alert">
+          <span>{{ message }}</span>
+          <button type="button" (click)="dismissNotification()">&times;</button>
+        </div>
+      }
+
+      <router-outlet />
+    </main>
+  </div>
+
+  <footer class="app-shell__footer">
+    <span>&copy; 2026 Planificación de Radio</span>
+  </footer>
+</div>

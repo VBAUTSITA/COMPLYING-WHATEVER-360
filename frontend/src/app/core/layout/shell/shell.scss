@@ -1,0 +1,120 @@
+$claro-red: #da291c;
+$sidebar-width: 220px;
+$header-height: 64px;
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  &__header {
+    height: $header-height;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  &__brand {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+
+  &__logout {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: inherit;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+  }
+
+  &__sidebar {
+    width: $sidebar-width;
+    background: #f5f5f5;
+    border-right: 1px solid #e0e0e0;
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 16px 0;
+    }
+
+    a {
+      display: block;
+      padding: 10px 24px;
+      color: #333;
+      text-decoration: none;
+
+      &.is-active {
+        border-left: 3px solid $claro-red;
+        font-weight: 600;
+        color: $claro-red;
+      }
+
+      &:hover {
+        background: #ebebeb;
+      }
+    }
+  }
+
+  &__content {
+    flex: 1;
+    padding: 24px;
+  }
+
+  &__banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fdecea;
+    color: #611a15;
+    border: 1px solid #f5c6c0;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+
+    button {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: inherit;
+    }
+  }
+
+  &__footer {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 24px;
+    background: #1a1a1a;
+    color: #ccc;
+    font-size: 0.8rem;
+  }
+}

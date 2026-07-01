@@ -1,0 +1,13 @@
+<section class="home">
+  <h1>Bienvenid@ a RAN 360</h1>
+  <p>Selecciona un módulo para comenzar.</p>
+
+  <div class="home__grid">
+    @for (tile of tiles; track tile.path) {
+      <a class="home__tile" [routerLink]="tile.path">
+        <h3>{{ tile.label }}</h3>
+        <p>{{ tile.description }}</p>
+      </a>
+    }
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2>RAN 360</h2>
+    <p class="login-card__subtitle">Ingresar a la plataforma</p>
+
+    <form (ngSubmit)="submit()">
+      <label>
+        Código
+        <input type="text" name="username" [(ngModel)]="username" autocomplete="username" />
+      </label>
+
+      <label>
+        Contraseña
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+        />
+      </label>
+
+      @if (error(); as message) {
+        <p class="login-card__error">{{ message }}</p>
+      }
+
+      <button type="submit">Ingresar</button>
+    </form>
+  </div>
+</div>
