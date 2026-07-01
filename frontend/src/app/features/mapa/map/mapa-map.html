@@ -1,0 +1,32 @@
+<section class="mapa-map">
+  <div class="mapa-map__toolbar">
+    <h2>Mapa de Sectores</h2>
+
+    <nav class="mapa-map__layers">
+      <label>
+        <input type="checkbox" [checked]="layerVisible.sector4g" (change)="toggleLayer('sector4g')" />
+        Sector 4G ({{ layerCounts().sector4g }})
+      </label>
+      <label>
+        <input type="checkbox" [checked]="layerVisible.sites" (change)="toggleLayer('sites')" />
+        Sites ({{ layerCounts().sites }})
+      </label>
+      <label>
+        <input type="checkbox" [checked]="layerVisible.sector5g" (change)="toggleLayer('sector5g')" />
+        Sector 5G ({{ layerCounts().sector5g }})
+      </label>
+      <label>
+        <input type="checkbox" [checked]="layerVisible.construccion" (change)="toggleLayer('construccion')" />
+        Construcción ({{ layerCounts().construccion }})
+      </label>
+    </nav>
+
+    <a class="mapa-map__capas-link" routerLink="/mapa/capas">Capas y archivos</a>
+  </div>
+
+  @if (loading()) {
+    <div class="mapa-map__loading">Cargando mapa…</div>
+  }
+
+  <div #mapContainer class="mapa-map__canvas"></div>
+</section>
