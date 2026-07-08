@@ -2,10 +2,12 @@ package com.claro.ran360.bff.mapa;
 
 import com.claro.ran360.bff.mapa.dto.Marker5GDto;
 import com.claro.ran360.bff.mapa.dto.MarkerDto;
+import com.claro.ran360.bff.mapa.dto.MarkerFullDto;
 import com.claro.ran360.bff.mapa.dto.MarkerSitesDto;
 import com.claro.ran360.bff.mapa.dto.PlotConstruccionDto;
 import com.claro.ran360.bff.mapa.entity.Marker5GEntity;
 import com.claro.ran360.bff.mapa.entity.MarkerEntity;
+import com.claro.ran360.bff.mapa.entity.MarkerFullEntity;
 import com.claro.ran360.bff.mapa.entity.MarkerSitesEntity;
 import com.claro.ran360.bff.mapa.entity.PlotConstruccionEntity;
 
@@ -172,6 +174,24 @@ final class MapaMapper {
         entity.getTraficoUlGb(),
         entity.getPrbDlN78Pct(),
         entity.getPrbDlN7Pct());
+    }
+
+    static MarkerFullDto toDto(MarkerFullEntity entity) {
+        return new MarkerFullDto(
+        entity.getId(),
+        entity.getNodo(),
+        entity.getSiteNameAddress(),
+        entity.getLatitudSitio(),
+        entity.getLongitudSitio(),
+        entity.getTecnologias(),
+        entity.getSectorName(),
+        entity.getSectorAddress(),
+        entity.getEnodobName(),
+        entity.getEnodobAddress(),
+        entity.getDescription(),
+        entity.getAltura(),
+        entity.getLatitudSector(),
+        entity.getLongitudSector());
     }
 
     static PlotConstruccionDto toDto(PlotConstruccionEntity entity) {
