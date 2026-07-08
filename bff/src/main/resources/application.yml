@@ -29,3 +29,5 @@ logging:
   level:
     root: INFO
     com.claro.ran360.bff: DEBUG
+  pattern:
+    level: "%5p [correlationId=%X{correlationId:-}]"
